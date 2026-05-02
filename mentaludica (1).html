@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+<title>MentaLúdica 🎲 — Aprende jugando, 100% gratis</title>
+<meta name="description" content="MentaLúdica: 10 juegos de mesa digitales educativos y gratuitos para toda Latinoamérica. Ajedrez, Damas, Sudoku, Memoria y más." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   MentaLúdica — Diseño System
+   ========================================================= */
+:root{
+  --bg-1:#fff7ed;
+  --bg-2:#fff1e0;
+  --bg-3:#ffe8cf;
+  --ink:#2b1d12;
+  --ink-soft:#6b4f3a;
+  --muted:#9a836f;
+  --card:#ffffff;
+  --border:rgba(43,29,18,0.10);
+  --shadow: 0 10px 30px -12px rgba(43,29,18,.18), 0 4px 10px -6px rgba(43,29,18,.12);
+  --shadow-lg: 0 24px 60px -20px rgba(43,29,18,.30);
+  --radius: 18px;
+
+  /* Paleta latinoamericana cálida */
+  --terracota:#e8623d;
+  --mango:#f5a524;
+  --maiz:#fbcb4b;
+  --selva:#2fa779;
+  --turquesa:#1aa6b7;
+  --indigo:#5b5bd6;
+  --magenta:#d6336c;
+  --uva:#7c3aed;
+  --azul:#2563eb;
+
+  --grad-hero: linear-gradient(135deg,#ffb066 0%, #ff7a59 35%, #d6336c 70%, #7c3aed 100%);
+  --grad-warm: linear-gradient(135deg,#fbcb4b,#e8623d);
+  --grad-jungle: linear-gradient(135deg,#2fa779,#1aa6b7);
+  --grad-sky: linear-gradient(135deg,#5b5bd6,#1aa6b7);
+  --grad-berry: linear-gradient(135deg,#d6336c,#7c3aed);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito', system-ui, -apple-system, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #ffd9a8 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 0%, #ffc1d5 0%, transparent 55%),
+    radial-gradient(900px 600px at 50% 110%, #c9f0e1 0%, transparent 55%),
+    var(--bg-1);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+button{font-family:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ---------- Header ---------- */
+.app-header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter: blur(14px);
+  background: rgba(255,247,237,.78);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.logo-mark{
+  width:46px;height:46px;border-radius:14px;
+  background:var(--grad-hero);
+  display:grid;place-items:center;font-size:24px;
+  box-shadow:var(--shadow);
+  animation: float 4s ease-in-out infinite;
+}
+.logo-text h1{font-size:24px;line-height:1}
+.logo-text p{margin:2px 0 0;font-size:12px;color:var(--ink-soft);font-weight:600}
+.badge-free{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#fff,#ffe9d4);
+  border:1px solid var(--border);
+  padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink);
+  box-shadow:var(--shadow);
+}
+.badge-free .dot{width:8px;height:8px;border-radius:50%;background:var(--selva);box-shadow:0 0 0 4px rgba(47,167,121,.18);animation:pulse 1.6s infinite}
+
+/* ---------- Hero ---------- */
+.hero{padding:40px 0 12px;text-align:center}
+.hero h2{
+  font-size: clamp(28px, 5vw, 48px);
+  background:var(--grad-hero);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:10px;
+}
+.hero p{color:var(--ink-soft);font-size:clamp(14px,2vw,18px);max-width:640px;margin:0 auto;font-weight:600}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{background:#fff;border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink-soft);box-shadow:var(--shadow)}
+
+/* ---------- Grid de juegos ---------- */
+.games-grid{
+  display:grid;gap:18px;margin:30px 0 50px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.game-card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px 20px 18px;
+  box-shadow:var(--shadow);
+  transition: transform .25s cubic-bezier(.2,.7,.3,1.4), box-shadow .25s, border-color .25s;
+  overflow:hidden;
+  cursor:pointer;
+}
+.game-card::before{
+  content:"";position:absolute;inset:0;
+  background:var(--card-grad,var(--grad-warm));
+  opacity:.0;transition:opacity .3s;z-index:0;
+}
+.game-card:hover{transform:translateY(-6px) rotate(-.3deg);box-shadow:var(--shadow-lg);border-color:transparent}
+.game-card:hover::before{opacity:.10}
+.game-card > *{position:relative;z-index:1}
+.game-icon{
+  width:64px;height:64px;border-radius:18px;
+  background:var(--card-grad,var(--grad-warm));
+  display:grid;place-items:center;font-size:34px;color:#fff;
+  box-shadow: 0 10px 22px -10px rgba(0,0,0,.25);
+  margin-bottom:14px;
+  animation: bob 3s ease-in-out infinite;
+}
+.game-card:nth-child(2n) .game-icon{animation-delay:.4s}
+.game-card:nth-child(3n) .game-icon{animation-delay:.8s}
+.game-card h3{font-size:20px;margin-bottom:4px}
+.game-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.diff{font-size:13px;font-weight:700;color:var(--mango)}
+.skill{font-size:12px;color:var(--ink-soft);font-weight:700;background:#fff5e6;border:1px solid var(--border);padding:4px 8px;border-radius:8px}
+.game-desc{font-size:13px;color:var(--ink-soft);margin:0 0 14px;line-height:1.45}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;cursor:pointer;font-weight:800;
+  padding:11px 18px;border-radius:12px;
+  background:var(--grad-warm);color:#fff;
+  box-shadow: 0 8px 18px -8px rgba(232,98,61,.6);
+  transition: transform .15s, filter .2s, box-shadow .2s;
+  font-size:14px;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--border);box-shadow:var(--shadow)}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:10px}
+
+/* Variantes de color de tarjeta */
+.c-warm{--card-grad:var(--grad-warm)}
+.c-jungle{--card-grad:var(--grad-jungle)}
+.c-sky{--card-grad:var(--grad-sky)}
+.c-berry{--card-grad:var(--grad-berry)}
+.c-hero{--card-grad:var(--grad-hero)}
+
+/* ---------- Sección Crea ---------- */
+.create-section{
+  background:linear-gradient(135deg,#fff,#fff3e0);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:30px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;
+  box-shadow:var(--shadow);margin-bottom:40px;
+}
+.create-section h3{font-size:26px;margin-bottom:8px}
+.create-section p{color:var(--ink-soft);font-weight:600;line-height:1.55;margin:0 0 14px}
+.create-section ol{margin:0;padding-left:18px;color:var(--ink-soft);font-weight:600;line-height:1.7}
+.create-art{font-size:120px;text-align:center;animation:bob 4s ease-in-out infinite}
+@media (max-width:760px){.create-section{grid-template-columns:1fr}.create-art{font-size:80px}}
+
+/* ---------- Footer ---------- */
+.app-footer{padding:30px 0 50px;text-align:center;color:var(--ink-soft);font-weight:700;font-size:14px}
+.app-footer .heart{color:var(--terracota);display:inline-block;animation:pulse 1.4s infinite}
+
+/* ---------- Pantallas de juego ---------- */
+.screen{display:none;animation:fadeIn .35s ease}
+.screen.active{display:block}
+.dashboard{display:block}
+.dashboard.hidden{display:none}
+
+.game-screen{padding:20px 0 40px}
+.game-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.game-topbar h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.panel{
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;
+  box-shadow:var(--shadow);margin-bottom:14px;
+}
+.panel summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::before{content:"▸";display:inline-block;transition:transform .2s;color:var(--terracota)}
+.panel[open] summary::before{transform:rotate(90deg)}
+.panel .panel-body{margin-top:10px;color:var(--ink-soft);line-height:1.55;font-weight:600;font-size:14px}
+.panel .panel-body strong{color:var(--ink)}
+
+.game-stage{
+  background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.stat-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.stat{
+  background:linear-gradient(135deg,#fff,#fff3e0);
+  border:1px solid var(--border);border-radius:12px;
+  padding:8px 14px;font-weight:800;font-size:14px;color:var(--ink);
+  display:flex;align-items:center;gap:6px;
+}
+.stat .lbl{color:var(--ink-soft);font-weight:700;font-size:12px}
+
+/* Toast / mensajes finales */
+.toast{
+  position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.8);
+  background:#fff;border:1px solid var(--border);border-radius:20px;
+  padding:28px 34px;text-align:center;box-shadow:var(--shadow-lg);
+  z-index:200;min-width:280px;opacity:0;pointer-events:none;
+  transition:opacity .3s, transform .3s cubic-bezier(.2,.8,.3,1.4);
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.toast h3{font-size:26px;margin-bottom:6px;background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.toast p{margin:0 0 16px;color:var(--ink-soft);font-weight:700}
+.toast .emoji{font-size:60px;display:block;margin-bottom:8px;animation:bob 1.6s infinite}
+.backdrop{position:fixed;inset:0;background:rgba(43,29,18,.35);z-index:150;opacity:0;pointer-events:none;transition:opacity .25s}
+.backdrop.show{opacity:1;pointer-events:auto}
+
+/* ---------- Animaciones ---------- */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.7}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* =========================================================
+   Estilos específicos por juego
+   ========================================================= */
+
+/* --- Tableros tipo cuadrícula común --- */
+.board{display:grid;gap:0;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px -10px rgba(0,0,0,.25);user-select:none}
+.cell{display:grid;place-items:center;cursor:pointer;transition:background .15s, transform .1s}
+
+/* Ajedrez */
+.chess{grid-template-columns:repeat(8,minmax(34px,52px));font-size:clamp(22px,4.4vw,38px);line-height:1}
+.chess .cell{aspect-ratio:1}
+.chess .light{background:#f0d9b5}
+.chess .dark{background:#b58863}
+.chess .sel{outline:3px solid #f5a524;outline-offset:-3px;z-index:2}
+.chess .move{box-shadow:inset 0 0 0 4px rgba(47,167,121,.55)}
+.chess .capture{box-shadow:inset 0 0 0 4px rgba(214,51,108,.65)}
+.chess .check{background:#ff7a59 !important}
+.chess .white-piece{color:#fff;text-shadow:0 0 2px #000, 0 0 1px #000, 1px 1px 0 #333}
+.chess .black-piece{color:#111;text-shadow:0 0 2px #fff}
+
+/* Damas */
+.checkers{grid-template-columns:repeat(8,minmax(36px,54px))}
+.checkers .cell{aspect-ratio:1;font-size:clamp(20px,4vw,32px)}
+.checkers .light{background:#ffe9c8}
+.checkers .dark{background:#7d4f2a}
+.checkers .piece{width:78%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25), 0 4px 8px rgba(0,0,0,.25)}
+.checkers .red{background:radial-gradient(circle at 35% 30%, #ff8a65, #d6336c)}
+.checkers .black{background:radial-gradient(circle at 35% 30%, #555, #111)}
+.checkers .king::after{content:"♛";font-size:60%}
+.checkers .sel{outline:3px solid #f5a524;outline-offset:-3px}
+.checkers .move{box-shadow:inset 0 0 0 4px rgba(47,167,121,.55)}
+
+/* Laberinto */
+.maze{display:grid;gap:0;border:3px solid var(--ink);border-radius:8px;background:#fff;max-width:100%}
+.maze .cell{width:100%;aspect-ratio:1;background:#fff;display:grid;place-items:center;font-size:60%}
+.maze .wall{background:linear-gradient(135deg,#3a2a1c,#5a3d27)}
+.maze .player{background:#fffbe6}
+.maze .goal{background:#caf5e1}
+
+/* 15-Puzzle */
+.puzzle15{display:grid;gap:6px;background:#fff3e0;padding:10px;border-radius:14px}
+.puzzle15 .tile{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(18px,4vw,28px);font-weight:800;background:var(--grad-warm);color:#fff;border-radius:10px;cursor:pointer;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);transition:transform .15s}
+.puzzle15 .tile:hover{transform:scale(1.04)}
+.puzzle15 .empty{background:transparent;box-shadow:none;cursor:default}
+
+/* Memoria */
+.memory{display:grid;gap:8px}
+.memory .card{aspect-ratio:1;border-radius:12px;cursor:pointer;perspective:600px;background:transparent}
+.memory .card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .4s}
+.memory .card.flipped .card-inner,.memory .card.matched .card-inner{transform:rotateY(180deg)}
+.memory .face{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;font-size:clamp(22px,5vw,36px);font-weight:800}
+.memory .front{background:var(--grad-berry);color:#fff}
+.memory .back{background:#fff;border:2px solid var(--border);transform:rotateY(180deg)}
+.memory .matched .back{background:#caf5e1;border-color:#2fa779}
+
+/* Gato */
+.tic{grid-template-columns:repeat(3,90px);gap:8px}
+.tic .cell{aspect-ratio:1;background:#fff;border:2px solid var(--border);border-radius:14px;font-size:50px;font-weight:800;cursor:pointer;color:var(--terracota)}
+.tic .cell.o{color:var(--turquesa)}
+.tic .cell.win{background:linear-gradient(135deg,#fbcb4b,#fff);animation:pop .4s}
+
+/* Sudoku */
+.sudoku{display:grid;grid-template-columns:repeat(9,minmax(26px,42px));background:var(--ink);gap:1px;border:3px solid var(--ink);border-radius:6px}
+.sudoku .cell{aspect-ratio:1;background:#fff;display:grid;place-items:center;font-size:clamp(14px,2.5vw,20px);font-weight:700;cursor:pointer;color:var(--ink)}
+.sudoku .cell.given{background:#fff3e0;color:var(--ink);font-weight:800;cursor:default}
+.sudoku .cell.sel{background:#ffe9c8;outline:3px solid var(--mango);outline-offset:-3px;z-index:2}
+.sudoku .cell.same{background:#fff7e0}
+.sudoku .cell.ok{color:var(--selva)}
+.sudoku .cell.err{color:var(--magenta);animation:shake .3s}
+.sudoku .br{margin-right:2px}
+.sudoku .bb{margin-bottom:2px}
+.numpad{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;max-width:380px;width:100%}
+.numpad button{padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.numpad button:hover{background:#fff3e0}
+
+/* Buscaminas */
+.mines{display:grid;gap:2px;background:var(--ink);padding:3px;border-radius:8px}
+.mines .cell{width:28px;height:28px;background:linear-gradient(135deg,#fff,#fde9c9);display:grid;place-items:center;font-weight:800;font-size:14px;cursor:pointer;border-radius:4px;border:1px solid #f1cf95}
+.mines .cell.open{background:#fff;border-color:#eee;cursor:default}
+.mines .cell.flag{background:linear-gradient(135deg,#ffd2bf,#ffb39a)}
+.mines .cell.mine{background:#ff7a59;color:#fff}
+.mines .n1{color:#2563eb}.mines .n2{color:#2fa779}.mines .n3{color:#d6336c}.mines .n4{color:#5b5bd6}
+.mines .n5{color:#8b5e34}.mines .n6{color:#1aa6b7}.mines .n7{color:#222}.mines .n8{color:#777}
+
+/* Dominó */
+.domino-board{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:80px;padding:14px;background:#0e6e3e;border-radius:12px;width:100%}
+.domino-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px}
+.domino{display:inline-flex;background:#fffdf6;border:2px solid #2b1d12;border-radius:6px;overflow:hidden;cursor:pointer;box-shadow:0 4px 8px -3px rgba(0,0,0,.3);transition:transform .15s}
+.domino:hover{transform:translateY(-3px)}
+.domino.placed{cursor:default}
+.domino .half{width:30px;height:30px;display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--ink)}
+.domino .half + .half{border-left:2px solid var(--ink)}
+.domino.vertical{flex-direction:column}
+.domino.vertical .half + .half{border-left:none;border-top:2px solid var(--ink)}
+.domino.sel{outline:3px solid var(--mango);outline-offset:2px}
+.domino.ai .half{background:linear-gradient(135deg,#5b5bd6,#7c3aed);color:#fff}
+
+/* Hanói */
+.hanoi{display:flex;justify-content:space-around;align-items:flex-end;width:100%;height:280px;padding:0 10px;border-bottom:6px solid #6b4f3a;background:linear-gradient(180deg,#fffaf0,#fff3e0);border-radius:12px;position:relative}
+.rod{width:30%;height:100%;display:flex;flex-direction:column-reverse;align-items:center;cursor:pointer;position:relative;padding-bottom:6px}
+.rod::before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:8px;height:90%;background:#6b4f3a;border-radius:4px}
+.rod.sel::before{background:var(--mango)}
+.disc{height:22px;border-radius:6px;margin-top:3px;position:relative;z-index:1;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;box-shadow:0 3px 6px -2px rgba(0,0,0,.3)}
+
+/* Responsive */
+@media (max-width:560px){
+  .game-topbar h2{font-size:18px}
+  .tic{grid-template-columns:repeat(3,72px)}
+  .mines .cell{width:22px;height:22px;font-size:12px}
+  .domino .half{width:24px;height:24px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================== HEADER ================== -->
+<header class="app-header">
+  <div class="container header-inner">
+    <div class="logo" onclick="showDashboard()">
+      <div class="logo-mark">🎲</div>
+      <div class="logo-text">
+        <h1>MentaLúdica</h1>
+        <p>Aprende jugando — 100% gratis</p>
+      </div>
+    </div>
+    <span class="badge-free"><span class="dot"></span>🌎 Gratis para toda Latinoamérica</span>
+  </div>
+</header>
+
+<!-- ================== DASHBOARD ================== -->
+<main id="dashboard" class="dashboard container">
+  <section class="hero">
+    <h2>Bienvenido a MentaLúdica</h2>
+    <p>El lugar donde jugar es aprender 🌎 — 10 juegos clásicos para toda la familia, desde niños hasta abuelos.</p>
+    <div class="chips">
+      <span class="chip">🧠 Estimula la mente</span>
+      <span class="chip">👨‍👩‍👧 Para todas las edades</span>
+      <span class="chip">📱 Funciona offline</span>
+      <span class="chip">💛 Hecho con cariño</span>
+    </div>
+  </section>
+
+  <section class="games-grid" id="gamesGrid"></section>
+
+  <section class="create-section">
+    <div>
+      <h3>✨ Crea tu propio juego</h3>
+      <p>¿Te gustaría aprender a programar tus propios juegos? ¡Es más fácil de lo que parece! Empieza con curiosidad y mucho juego.</p>
+      <ol>
+        <li>Aprende los fundamentos: HTML, CSS y JavaScript.</li>
+        <li>Empieza con un proyecto pequeño, como el Gato o un Memorama.</li>
+        <li>Estudia juegos que te encantan y trata de recrearlos.</li>
+        <li>Comparte tu obra con familia y amigos. ¡La práctica te hará grande!</li>
+      </ol>
+    </div>
+    <div class="create-art">🎨💻🎮</div>
+  </section>
+</main>
+
+<!-- ================== PANTALLA DE JUEGO ================== -->
+<section id="gameScreen" class="screen container game-screen"></section>
+
+<!-- ================== FOOTER ================== -->
+<footer class="app-footer">
+  <div class="container">
+    MentaLúdica © 2025 — Hecho con <span class="heart">❤</span> para Latinoamérica
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="backdrop" class="backdrop" onclick="hideToast()"></div>
+<div id="toast" class="toast" role="alertdialog" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   MentaLúdica — Lógica principal
+   ========================================================= */
+const $ = (s, p=document)=>p.querySelector(s);
+const $$ = (s, p=document)=>[...p.querySelectorAll(s)];
+const VICTORY_MSGS = ["¡Eres un crack!","¡Lo lograste, campeón!","¡Qué talento!","¡Brillante jugada!","¡Mente maestra!","¡De otro nivel!"];
+const DEFEAT_MSGS  = ["¡Casi! La próxima es tuya 💪","No te rindas, sigue jugando","¡Buen intento, inténtalo de nuevo!","Cada partida te hace mejor"];
+const TIE_MSGS = ["¡Empate digno de campeones!","¡Buena partida, nadie se rinde!"];
+
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function showToast(emoji,title,msg,onRetry){
+  const t=$("#toast"); const b=$("#backdrop");
+  t.innerHTML=`<span class="emoji">${emoji}</span><h3>${title}</h3><p>${msg||""}</p>
+    <button class="btn" onclick="(${onRetry?onRetry.toString():'hideToast'})();hideToast()">🔄 Reiniciar</button>
+    <button class="btn ghost" style="margin-left:8px" onclick="hideToast();showDashboard()">🏠 Menú</button>`;
+  b.classList.add("show"); t.classList.add("show");
+}
+function hideToast(){$("#toast").classList.remove("show");$("#backdrop").classList.remove("show")}
+
+/* ---------- Catálogo de juegos ---------- */
+const GAMES = [
+  {id:"chess", icon:"♟️", name:"Ajedrez", diff:"⭐⭐⭐ Difícil", skill:"Estrategia y planificación", desc:"El clásico de los clásicos. Reta a la IA y demuestra tu visión.", color:"c-berry"},
+  {id:"checkers", icon:"🔴", name:"Damas Mexicanas", diff:"⭐⭐ Medio", skill:"Táctica y anticipación", desc:"Salta, captura y corona tus damas en este clásico latino.", color:"c-warm"},
+  {id:"maze", icon:"🌀", name:"Laberinto", diff:"⭐ a ⭐⭐⭐", skill:"Razonamiento espacial", desc:"Encuentra la salida antes de perderte en los pasillos.", color:"c-jungle"},
+  {id:"puzzle15", icon:"🧩", name:"Rompecabezas Numérico", diff:"⭐ a ⭐⭐⭐", skill:"Lógica y orden", desc:"Ordena los números deslizando las fichas. ¿Cuántos movimientos?", color:"c-sky"},
+  {id:"memory", icon:"🧠", name:"Memoria LATAM", diff:"⭐ a ⭐⭐", skill:"Memoria visual", desc:"Encuentra las parejas con sabor latinoamericano.", color:"c-berry"},
+  {id:"tic", icon:"✖️", name:"Gato (3 en raya)", diff:"⭐ Fácil", skill:"Pensamiento lógico", desc:"El eterno Gato, ahora contra una IA imbatible (Minimax).", color:"c-warm"},
+  {id:"sudoku", icon:"🔢", name:"Sudoku", diff:"⭐ a ⭐⭐⭐", skill:"Lógica numérica", desc:"Pon a prueba tu paciencia y deducción con este clásico.", color:"c-sky"},
+  {id:"mines", icon:"🎯", name:"Buscaminas", diff:"⭐ a ⭐⭐", skill:"Deducción lógica", desc:"Esquiva las minas y revela el tablero usando los números.", color:"c-hero"},
+  {id:"domino", icon:"🃏", name:"Dominó Latino", diff:"⭐⭐ Medio", skill:"Cálculo y estrategia", desc:"Coloca tus fichas y vacía tu mano antes que la IA.", color:"c-jungle"},
+  {id:"hanoi", icon:"💡", name:"Torres de Hanói", diff:"⭐ a ⭐⭐⭐", skill:"Razonamiento recursivo", desc:"Mueve los discos resolviendo el rompecabezas matemático.", color:"c-warm"}
+];
+
+function renderDashboard(){
+  const grid = $("#gamesGrid");
+  grid.innerHTML = GAMES.map(g=>`
+    <article class="game-card ${g.color}" onclick="openGame('${g.id}')">
+      <div class="game-icon">${g.icon}</div>
+      <h3>${g.name}</h3>
+      <div class="game-meta"><span class="diff">${g.diff}</span><span class="skill">${g.skill}</span></div>
+      <p class="game-desc">${g.desc}</p>
+      <button class="btn">▶ Jugar</button>
+    </article>`).join("");
+}
+function showDashboard(){
+  $("#dashboard").classList.remove("hidden");
+  $("#gameScreen").classList.remove("active");
+  $("#gameScreen").innerHTML="";
+  hideToast();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openGame(id){
+  $("#dashboard").classList.add("hidden");
+  $("#gameScreen").classList.add("active");
+  const g = GAMES.find(x=>x.id===id);
+  $("#gameScreen").innerHTML = `
+    <div class="game-topbar">
+      <h2>${g.icon} ${g.name}</h2>
+      <div class="topbar-actions">
+        <button class="btn small" onclick="restartGame('${id}')">🔄 Nueva partida</button>
+        <button class="btn ghost small" onclick="showDashboard()">🏠 Menú</button>
+      </div>
+    </div>
+    <details class="panel">
+      <summary>📖 Instrucciones</summary>
+      <div class="panel-body" id="instr-${id}"></div>
+    </details>
+    <details class="panel">
+      <summary>💡 Tips y estrategias</summary>
+      <div class="panel-body" id="tips-${id}"></div>
+    </details>
+    <div class="game-stage" id="stage-${id}"></div>
+  `;
+  GAME_INIT[id]();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function restartGame(id){GAME_INIT[id]()}
+
+const GAME_INIT = {};
+
+/* =========================================================
+   1) AJEDREZ
+   ========================================================= */
+GAME_INIT.chess = function(){
+  $("#instr-chess").innerHTML = "Mueve tus piezas blancas haciendo clic en una y luego en una casilla válida. <strong>Peón</strong>: avanza una casilla (dos en su primer movimiento), captura en diagonal. <strong>Torre</strong>: líneas rectas. <strong>Alfil</strong>: diagonales. <strong>Caballo</strong>: en L. <strong>Reina</strong>: combina torre y alfil. <strong>Rey</strong>: una casilla. El objetivo es dar <strong>jaque mate</strong> al rey rival.";
+  $("#tips-chess").innerHTML = "• Controla las casillas centrales (e4, e5, d4, d5).<br>• Desarrolla caballos y alfiles antes de mover la dama.<br>• Protege a tu Rey enrocando o manteniéndolo seguro.<br>• Cada captura cuenta: piensa antes de cambiar piezas.";
+  const stage = $("#stage-chess");
+  stage.innerHTML = `
+    <div class="stat-row">
+      <div class="stat"><span class="lbl">Turno:</span> <span id="ch-turn">⚪ Tú</span></div>
+      <div class="stat" id="ch-status">En juego</div>
+    </div>
+    <div class="board chess" id="ch-board"></div>`;
+
+  // Tablero 8x8: mayúsculas blancas, minúsculas negras
+  // K Q R B N P
+  const start = [
+    "rnbqkbnr",
+    "pppppppp",
+    "........",
+    "........",
+    "........",
+    "........",
+    "PPPPPPPP",
+    "RNBQKBNR"
+  ];
+  let board = start.map(r=>r.split(""));
+  let sel=null, validMoves=[], turn="w", finished=false;
+  const PIECES = {K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+
+  function isWhite(p){return p && p===p.toUpperCase() && p!=="."}
+  function isBlack(p){return p && p===p.toLowerCase() && p!=="."}
+  function inb(r,c){return r>=0&&r<8&&c>=0&&c<8}
+
+  function pseudoMoves(b, r, c){
+    const p = b[r][c]; if(!p||p===".") return [];
+    const me = isWhite(p)?"w":"b";
+    const enemy = me==="w"?isBlack:isWhite;
+    const moves=[];
+    const lower = p.toLowerCase();
+    const slide = (dirs)=>{
+      for(const [dr,dc] of dirs){
+        let nr=r+dr,nc=c+dc;
+        while(inb(nr,nc)){
+          if(b[nr][nc]==="."){moves.push([nr,nc]);}
+          else{ if(enemy(b[nr][nc])) moves.push([nr,nc]); break; }
+          nr+=dr;nc+=dc;
+        }
+      }
+    };
+    if(lower==="p"){
+      const dir = me==="w"?-1:1;
+      const startRow = me==="w"?6:1;
+      if(inb(r+dir,c)&&b[r+dir][c]===".") {
+        moves.push([r+dir,c]);
+        if(r===startRow && b[r+2*dir][c]===".") moves.push([r+2*dir,c]);
+      }
+      for(const dc of [-1,1]) if(inb(r+dir,c+dc)&&enemy(b[r+dir][c+dc])) moves.push([r+dir,c+dc]);
+    } else if(lower==="n"){
+      for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])
+        if(inb(r+dr,c+dc)&&!(me==="w"?isWhite(b[r+dr][c+dc]):isBlack(b[r+dr][c+dc]))) moves.push([r+dr,c+dc]);
+    } else if(lower==="b") slide([[-1,-1],[-1,1],[1,-1],[1,1]]);
+    else if(lower==="r") slide([[-1,0],[1,0],[0,-1],[0,1]]);
+    else if(lower==="q") slide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+    else if(lower==="k"){
+      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+        if(!dr&&!dc)continue;
+        if(inb(r+dr,c+dc)&&!(me==="w"?isWhite(b[r+dr][c+dc]):isBlack(b[r+dr][c+dc]))) moves.push([r+dr,c+dc]);
+      }
+    }
+    return moves;
+  }
+  function findKing(b, side){
+    const k = side==="w"?"K":"k";
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++) if(b[r][c]===k) return [r,c];
+    return null;
+  }
+  function inCheck(b, side){
+    const kp = findKing(b, side); if(!kp) return false;
+    const enemy = side==="w"?"b":"w";
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const p=b[r][c]; if(p==="."||(enemy==="w"?!isWhite(p):!isBlack(p)))continue;
+      for(const [tr,tc] of pseudoMoves(b,r,c)) if(tr===kp[0]&&tc===kp[1]) return true;
+    }
+    return false;
+  }
+  function legalMoves(b, r, c){
+    const side = isWhite(b[r][c])?"w":"b";
+    return pseudoMoves(b,r,c).filter(([tr,tc])=>{
+      const nb = b.map(row=>row.slice());
+      let piece = nb[r][c];
+      // promoción simple a dama
+      if(piece.toLowerCase()==="p" && (tr===0||tr===7)) piece = side==="w"?"Q":"q";
+      nb[tr][tc]=piece; nb[r][c]=".";
+      return !inCheck(nb, side);
+    });
+  }
+  function allLegal(b, side){
+    const out=[];
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const p=b[r][c]; if(p===".") continue;
+      if((side==="w"&&!isWhite(p))||(side==="b"&&!isBlack(p))) continue;
+      for(const m of legalMoves(b,r,c)) out.push([r,c,m[0],m[1]]);
+    }
+    return out;
+  }
+  function makeMove(b, mv){
+    const [r,c,tr,tc]=mv;
+    let p=b[r][c];
+    if(p.toLowerCase()==="p" && (tr===0||tr===7)) p = isWhite(p)?"Q":"q";
+    b[tr][tc]=p; b[r][c]=".";
+  }
+
+  function render(){
+    const el=$("#ch-board"); el.innerHTML="";
+    const kInCheck = inCheck(board, turn) ? findKing(board,turn) : null;
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const cell=document.createElement("div");
+      cell.className="cell "+((r+c)%2?"dark":"light");
+      const p=board[r][c];
+      if(p!==".") {
+        cell.textContent = PIECES[p];
+        cell.classList.add(isWhite(p)?"white-piece":"black-piece");
+      }
+      if(sel && sel[0]===r && sel[1]===c) cell.classList.add("sel");
+      if(validMoves.some(m=>m[0]===r&&m[1]===c)){
+        cell.classList.add(p!=="."?"capture":"move");
+      }
+      if(kInCheck && kInCheck[0]===r && kInCheck[1]===c) cell.classList.add("check");
+      cell.onclick=()=>onClick(r,c);
+      el.appendChild(cell);
+    }
+  }
+  function onClick(r,c){
+    if(finished||turn!=="w") return;
+    const p=board[r][c];
+    if(sel){
+      if(validMoves.some(m=>m[0]===r&&m[1]===c)){
+        makeMove(board,[sel[0],sel[1],r,c]);
+        sel=null; validMoves=[]; turn="b";
+        $("#ch-turn").textContent="⚫ IA pensando…";
+        render(); checkEnd(); if(!finished) setTimeout(aiMove, 350);
+        return;
+      }
+      sel=null; validMoves=[];
+    }
+    if(isWhite(p)){
+      sel=[r,c]; validMoves=legalMoves(board,r,c);
+    }
+    render();
+  }
+  function evalMove(mv){
+    const [,,tr,tc]=mv;
+    const target = board[tr][tc];
+    const VAL={p:1,n:3,b:3,r:5,q:9,k:100,P:1,N:3,B:3,R:5,Q:9,K:100};
+    let score = target!=="." ? (VAL[target.toLowerCase()]||0)*10 : 0;
+    // simulación: si nos da jaque, +5
+    const nb = board.map(r=>r.slice()); makeMove(nb,mv);
+    if(inCheck(nb,"w")) score += 5;
+    score += Math.random()*0.5;
+    return score;
+  }
+  function aiMove(){
+    const moves = allLegal(board,"b");
+    if(!moves.length){ checkEnd(); return; }
+    moves.sort((a,b)=>evalMove(b)-evalMove(a));
+    // top 3 con peso aleatorio
+    const pickTop = moves.slice(0,3);
+    const mv = pickTop[Math.floor(Math.random()*pickTop.length)];
+    makeMove(board,mv);
+    turn="w"; $("#ch-turn").textContent="⚪ Tú"; render(); checkEnd();
+  }
+  function checkEnd(){
+    const moves = allLegal(board, turn);
+    if(moves.length===0){
+      finished=true;
+      if(inCheck(board,turn)){
+        if(turn==="w"){
+          $("#ch-status").textContent="Jaque mate 😢";
+          showToast("😅", pick(DEFEAT_MSGS), "Te dieron jaque mate.", ()=>restartGame('chess'));
+        } else {
+          $("#ch-status").textContent="¡Jaque mate! 🏆";
+          showToast("🏆", pick(VICTORY_MSGS), "¡Le diste jaque mate a la IA!", ()=>restartGame('chess'));
+        }
+      } else {
+        $("#ch-status").textContent="Tablas (rey ahogado)";
+        showToast("🤝", pick(TIE_MSGS), "", ()=>restartGame('chess'));
+      }
+    } else if(inCheck(board,turn)){
+      $("#ch-status").textContent="¡Jaque!";
+    } else {
+      $("#ch-status").textContent="En juego";
+    }
+  }
+  render();
+};
+
+/* =========================================================
+   2) DAMAS
+   ========================================================= */
+GAME_INIT.checkers = function(){
+  $("#instr-checkers").innerHTML="Mueve tus fichas <strong>rojas</strong> en diagonal hacia adelante. Si puedes capturar saltando una ficha enemiga, <strong>la captura es obligatoria</strong>. Cuando una ficha llega al extremo opuesto se convierte en <strong>Dama</strong> y puede moverse hacia atrás.";
+  $("#tips-checkers").innerHTML="• Avanza por los bordes para evitar capturas.<br>• Sacrifica una ficha si te permite capturar dos.<br>• Mantén tus fichas conectadas.<br>• Las damas valen oro: protégelas.";
+  const stage=$("#stage-checkers");
+  stage.innerHTML=`<div class="stat-row">
+    <div class="stat"><span class="lbl">Turno:</span> <span id="ck-turn">🔴 Tú</span></div>
+    <div class="stat"><span class="lbl">Tus fichas:</span> <span id="ck-r">12</span></div>
+    <div class="stat"><span class="lbl">IA:</span> <span id="ck-b">12</span></div>
+  </div>
+  <div class="board checkers" id="ck-board"></div>`;
+
+  // r:roja jugador, b:negra IA, R/B reinas
+  let b = Array.from({length:8},()=>Array(8).fill("."));
+  for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2) b[r][c]="b";
+  for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2) b[r][c]="r";
+  let sel=null,turn="r",finished=false,mustChain=null;
+
+  const isMine=p=>p==="r"||p==="R";
+  const isAi=p=>p==="b"||p==="B";
+  const isKing=p=>p==="R"||p==="B";
+
+  function dirs(p){
+    if(p==="r") return [[-1,-1],[-1,1]];
+    if(p==="b") return [[1,-1],[1,1]];
+    return [[-1,-1],[-1,1],[1,-1],[1,1]];
+  }
+  function inb(r,c){return r>=0&&r<8&&c>=0&&c<8}
+  function pieceMoves(board,r,c){
+    const p=board[r][c]; const moves=[]; const caps=[];
+    for(const [dr,dc] of dirs(p)){
+      const nr=r+dr,nc=c+dc;
+      if(!inb(nr,nc))continue;
+      if(board[nr][nc]===".") moves.push({to:[nr,nc],cap:null});
+      else {
+        const enemyOK = (isMine(p)&&isAi(board[nr][nc])) || (isAi(p)&&isMine(board[nr][nc]));
+        if(enemyOK){
+          const jr=r+2*dr, jc=c+2*dc;
+          if(inb(jr,jc)&&board[jr][jc]===".") caps.push({to:[jr,jc],cap:[nr,nc]});
+        }
+      }
+    }
+    return {moves,caps};
+  }
+  function allMoves(board,side){
+    const all=[]; const caps=[];
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const p=board[r][c]; if(p===".") continue;
+      if((side==="r"&&!isMine(p))||(side==="b"&&!isAi(p)))continue;
+      const m=pieceMoves(board,r,c);
+      for(const x of m.moves) all.push({from:[r,c],...x});
+      for(const x of m.caps) caps.push({from:[r,c],...x});
+    }
+    return caps.length?{list:caps,forced:true}:{list:all,forced:false};
+  }
+  function applyMove(board,mv){
+    const [fr,fc]=mv.from,[tr,tc]=mv.to;
+    let p=board[fr][fc];
+    board[fr][fc]=".";
+    if(mv.cap) board[mv.cap[0]][mv.cap[1]]=".";
+    if(p==="r"&&tr===0) p="R";
+    if(p==="b"&&tr===7) p="B";
+    board[tr][tc]=p;
+  }
+  function chainCaps(board,r,c){
+    return pieceMoves(board,r,c).caps;
+  }
+
+  function counts(){
+    let r=0,bk=0;
+    for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+      if(isMine(b[i][j])) r++; else if(isAi(b[i][j])) bk++;
+    }
+    $("#ck-r").textContent=r; $("#ck-b").textContent=bk;
+    return {r,b:bk};
+  }
+  function render(){
+    const el=$("#ck-board"); el.innerHTML="";
+    const moves = sel?pieceMoves(b,sel[0],sel[1]):{moves:[],caps:[]};
+    const am = allMoves(b,turn);
+    const allow = sel? (mustChain?moves.caps:(am.forced?moves.caps:[...moves.moves,...moves.caps])):[];
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const cell=document.createElement("div");
+      cell.className="cell "+((r+c)%2?"dark":"light");
+      const p=b[r][c];
+      if(p!=="."){
+        const piece=document.createElement("div");
+        piece.className="piece "+(isMine(p)?"red":"black")+(isKing(p)?" king":"");
+        cell.appendChild(piece);
+      }
+      if(sel && sel[0]===r && sel[1]===c) cell.classList.add("sel");
+      if(allow.some(m=>m.to[0]===r&&m.to[1]===c)) cell.classList.add("move");
+      cell.onclick=()=>click(r,c);
+      el.appendChild(cell);
+    }
+  }
+  function click(r,c){
+    if(finished||turn!=="r") return;
+    if(sel){
+      const m = pieceMoves(b,sel[0],sel[1]);
+      const am = allMoves(b,"r");
+      const allowed = mustChain?m.caps:(am.forced?m.caps:[...m.moves,...m.caps]);
+      const mv = allowed.find(x=>x.to[0]===r&&x.to[1]===c);
+      if(mv){
+        applyMove(b,{from:sel,...mv});
+        if(mv.cap){
+          const more = chainCaps(b,r,c);
+          if(more.length){ sel=[r,c]; mustChain=true; render(); return; }
+        }
+        sel=null; mustChain=null; turn="b"; counts(); render();
+        $("#ck-turn").textContent="⚫ IA";
+        if(!checkEnd()) setTimeout(aiTurn, 400);
+        return;
+      }
+      if(!mustChain){ sel=null; render(); }
+    }
+    if(!sel && isMine(b[r][c])){
+      const am = allMoves(b,"r");
+      if(am.forced){
+        const ok = am.list.some(x=>x.from[0]===r&&x.from[1]===c);
+        if(!ok) return;
+      }
+      sel=[r,c]; render();
+    }
+  }
+  function aiTurn(){
+    let am = allMoves(b,"b");
+    if(!am.list.length){ finished=true; counts(); winFor("r"); return; }
+    let mv = am.list[Math.floor(Math.random()*am.list.length)];
+    // preferir capturas largas
+    if(am.forced){
+      // continuar cadena
+      while(true){
+        applyMove(b,mv);
+        const [tr,tc]=mv.to;
+        if(!mv.cap) break;
+        const more = chainCaps(b,tr,tc);
+        if(!more.length) break;
+        mv = {from:[tr,tc], ...more[Math.floor(Math.random()*more.length)]};
+      }
+    } else {
+      applyMove(b,mv);
+    }
+    turn="r"; $("#ck-turn").textContent="🔴 Tú"; counts(); render(); checkEnd();
+  }
+  function winFor(side){
+    finished=true;
+    if(side==="r") showToast("🏆", pick(VICTORY_MSGS),"¡Te quedaste con todas las fichas!",()=>restartGame('checkers'));
+    else showToast("😅", pick(DEFEAT_MSGS),"La IA te ganó esta vez.",()=>restartGame('checkers'));
+  }
+  function checkEnd(){
+    const c=counts();
+    if(c.r===0){ winFor("b"); return true; }
+    if(c.b===0){ winFor("r"); return true; }
+    const am = allMoves(b,turn);
+    if(!am.list.length){ winFor(turn==="r"?"b":"r"); return true; }
+    return false;
+  }
+  counts(); render();
+};
+
+/* =========================================================
+   3) LABERINTO
+   ========================================================= */
+GAME_INIT.maze = function(){
+  $("#instr-maze").innerHTML="Lleva al personaje 😊 desde la entrada hasta la meta 🚩 sin atravesar paredes. Usa las <strong>flechas del teclado</strong> o los botones en pantalla.";
+  $("#tips-maze").innerHTML="• Sigue siempre la pared a tu derecha — algoritmo clásico.<br>• Memoriza los callejones sin salida.<br>• Mira primero el mapa completo y planea una ruta.";
+  const stage=$("#stage-maze");
+  stage.innerHTML=`
+    <div class="stat-row">
+      <label class="stat">Nivel:
+        <select id="mz-level" style="border:none;background:transparent;font-weight:800">
+          <option value="11">⭐ Fácil 11x11</option>
+          <option value="15" selected>⭐⭐ Medio 15x15</option>
+          <option value="21">⭐⭐⭐ Difícil 21x21</option>
+        </select>
+      </label>
+      <div class="stat">⏱ <span id="mz-time">0s</span></div>
+      <div class="stat">🏆 Récord: <span id="mz-best">—</span></div>
+    </div>
+    <div id="mz-wrap" style="width:100%;max-width:520px"></div>
+    <div style="display:grid;grid-template-columns:repeat(3,60px);gap:6px">
+      <div></div><button class="btn small" onclick="window.MZ.move(0,-1)">⬆</button><div></div>
+      <button class="btn small" onclick="window.MZ.move(-1,0)">⬅</button>
+      <button class="btn small ghost" onclick="window.MZ.regen()">🔄</button>
+      <button class="btn small" onclick="window.MZ.move(1,0)">➡</button>
+      <div></div><button class="btn small" onclick="window.MZ.move(0,1)">⬇</button><div></div>
+    </div>`;
+
+  let n=15, grid=[], px=1, py=1, gx=0, gy=0, t0=0, timerId=null, finished=false;
+  function gen(size){
+    n=size;
+    grid=Array.from({length:n},()=>Array(n).fill(1));
+    function carve(x,y){
+      grid[y][x]=0;
+      const dirs=[[2,0],[-2,0],[0,2],[0,-2]].sort(()=>Math.random()-.5);
+      for(const [dx,dy] of dirs){
+        const nx=x+dx,ny=y+dy;
+        if(nx>0&&nx<n-1&&ny>0&&ny<n-1&&grid[ny][nx]===1){
+          grid[y+dy/2][x+dx/2]=0; carve(nx,ny);
+        }
+      }
+    }
+    carve(1,1);
+    px=1;py=1; gx=n-2; gy=n-2; grid[gy][gx]=0;
+  }
+  function render(){
+    const wrap=$("#mz-wrap");
+    wrap.innerHTML="";
+    const m=document.createElement("div");
+    m.className="maze";
+    m.style.gridTemplateColumns=`repeat(${n},1fr)`;
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const c=document.createElement("div"); c.className="cell";
+      if(grid[y][x]===1) c.classList.add("wall");
+      else if(x===px&&y===py){c.classList.add("player"); c.textContent="😊"; c.style.fontSize="80%"}
+      else if(x===gx&&y===gy){c.classList.add("goal"); c.textContent="🚩"; c.style.fontSize="80%"}
+      m.appendChild(c);
+    }
+    wrap.appendChild(m);
+  }
+  function startTimer(){
+    t0=Date.now(); clearInterval(timerId);
+    timerId=setInterval(()=>{ if(finished) return; $("#mz-time").textContent = ((Date.now()-t0)/1000).toFixed(1)+"s"; },100);
+  }
+  function loadBest(){
+    const k="mz-best-"+n; const v=localStorage.getItem(k);
+    $("#mz-best").textContent = v?(v+"s"):"—";
+  }
+  function move(dx,dy){
+    if(finished) return;
+    const nx=px+dx,ny=py+dy;
+    if(nx<0||ny<0||nx>=n||ny>=n||grid[ny][nx]===1) return;
+    px=nx;py=ny; render();
+    if(px===gx&&py===gy){
+      finished=true;
+      const t=((Date.now()-t0)/1000);
+      const k="mz-best-"+n; const prev=parseFloat(localStorage.getItem(k));
+      if(!prev||t<prev) localStorage.setItem(k,t.toFixed(1));
+      loadBest();
+      showToast("🏁", pick(VICTORY_MSGS), `Tiempo: ${t.toFixed(1)}s`, ()=>restartGame('maze'));
+    }
+  }
+  function regen(){ finished=false; gen(parseInt($("#mz-level").value)); render(); loadBest(); startTimer(); }
+  $("#mz-level").onchange=regen;
+  document.onkeydown=(e)=>{
+    if(!$("#stage-maze")) return;
+    if(e.key==="ArrowUp") move(0,-1);
+    else if(e.key==="ArrowDown") move(0,1);
+    else if(e.key==="ArrowLeft") move(-1,0);
+    else if(e.key==="ArrowRight") move(1,0);
+  };
+  window.MZ={move,regen};
+  regen();
+};
+
+/* =========================================================
+   4) 15-PUZZLE
+   ========================================================= */
+GAME_INIT.puzzle15 = function(){
+  $("#instr-puzzle15").innerHTML="Ordena los números del 1 al N dejando el espacio vacío al final. Haz clic en una ficha <strong>adyacente al hueco</strong> para deslizarla.";
+  $("#tips-puzzle15").innerHTML="• Resuelve fila por fila, de arriba hacia abajo.<br>• Para terminar las dos últimas filas, trabaja por columnas.<br>• Practica primero en 3×3 antes de pasar a 4×4.";
+  const stage=$("#stage-puzzle15");
+  stage.innerHTML=`<div class="stat-row">
+    <label class="stat">Tamaño:
+      <select id="p15-size" style="border:none;background:transparent;font-weight:800">
+        <option value="3">⭐ 3×3</option>
+        <option value="4" selected>⭐⭐ 4×4</option>
+        <option value="5">⭐⭐⭐ 5×5</option>
+      </select>
+    </label>
+    <div class="stat">Movs: <span id="p15-mov">0</span></div>
+    <div class="stat">⏱ <span id="p15-t">0s</span></div>
+  </div>
+  <div id="p15-board" style="width:min(360px,90vw)"></div>`;
+
+  let n=4, tiles=[], movs=0, t0=0, tId=null, finished=false;
+
+  function isSolvable(arr,n){
+    let inv=0;
+    const flat = arr.filter(x=>x!==0);
+    for(let i=0;i<flat.length;i++)for(let j=i+1;j<flat.length;j++) if(flat[i]>flat[j]) inv++;
+    if(n%2===1) return inv%2===0;
+    const blankRow = Math.floor(arr.indexOf(0)/n);
+    const blankFromBottom = n - blankRow;
+    return (inv+blankFromBottom)%2===1;
+  }
+  function shuffle(){
+    const total=n*n; tiles=[];
+    do{
+      tiles=[...Array(total).keys()];
+      for(let i=tiles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tiles[i],tiles[j]]=[tiles[j],tiles[i]];}
+    } while(!isSolvable(tiles,n) || isSolved());
+  }
+  function isSolved(){
+    for(let i=0;i<tiles.length-1;i++) if(tiles[i]!==i+1) return false;
+    return tiles[tiles.length-1]===0;
+  }
+  function render(){
+    const el=$("#p15-board"); el.innerHTML="";
+    const grid=document.createElement("div"); grid.className="puzzle15";
+    grid.style.gridTemplateColumns=`repeat(${n},1fr)`;
+    tiles.forEach((v,i)=>{
+      const t=document.createElement("div");
+      t.className="tile"+(v===0?" empty":"");
+      t.textContent=v||"";
+      t.onclick=()=>tryMove(i);
+      grid.appendChild(t);
+    });
+    el.appendChild(grid);
+  }
+  function tryMove(i){
+    if(finished) return;
+    const e=tiles.indexOf(0);
+    const r=Math.floor(i/n),c=i%n,er=Math.floor(e/n),ec=e%n;
+    if(Math.abs(r-er)+Math.abs(c-ec)===1){
+      [tiles[i],tiles[e]]=[tiles[e],tiles[i]];
+      movs++; $("#p15-mov").textContent=movs; render();
+      if(isSolved()){
+        finished=true;
+        clearInterval(tId);
+        const t=((Date.now()-t0)/1000).toFixed(1);
+        showToast("🏆", pick(VICTORY_MSGS), `${movs} movimientos en ${t}s`, ()=>restartGame('puzzle15'));
+      }
+    }
+  }
+  function start(){
+    n=parseInt($("#p15-size").value); shuffle(); movs=0; finished=false;
+    $("#p15-mov").textContent=0; render();
+    t0=Date.now(); clearInterval(tId);
+    tId=setInterval(()=>{if(finished)return; $("#p15-t").textContent = ((Date.now()-t0)/1000).toFixed(1)+"s";},100);
+  }
+  $("#p15-size").onchange=start;
+  start();
+};
+
+/* =========================================================
+   5) MEMORIA LATAM
+   ========================================================= */
+GAME_INIT.memory = function(){
+  $("#instr-memory").innerHTML="Voltea 2 cartas en tu turno. Si forman pareja, se quedan visibles y vuelves a jugar. Si no, la IA juega después y trata de recordar las cartas que ha visto.";
+  $("#tips-memory").innerHTML="• Empieza por las esquinas, son más fáciles de ubicar.<br>• Asocia cada emoji con un lugar visual del tablero.<br>• Si no recuerdas, voltea cartas nuevas para descubrir más.";
+  const stage=$("#stage-memory");
+  stage.innerHTML=`<div class="stat-row">
+    <label class="stat">Tamaño:
+      <select id="mm-size" style="border:none;background:transparent;font-weight:800">
+        <option value="4" selected>⭐ 4×4</option>
+        <option value="6">⭐⭐ 6×6</option>
+      </select>
+    </label>
+    <div class="stat">Tú: <span id="mm-p1">0</span></div>
+    <div class="stat">IA: <span id="mm-p2">0</span></div>
+    <div class="stat" id="mm-turn">Turno: 🧑 Tú</div>
+  </div>
+  <div id="mm-board" style="width:min(500px,92vw)"></div>`;
+
+  const EMO=["🌮","🦜","🎸","🌺","🦋","🎭","🌵","🦅","🎪","🏔️","🍉","🌽","🥑","🌶️","🐢","🦎","🌻","🪅"];
+  let n=4, cards=[], opened=[], matched=[], lock=false, turn="p", scores={p:0,a:0}, mem=new Map();
+
+  function build(){
+    n=parseInt($("#mm-size").value);
+    const total=n*n; const pairs=total/2;
+    const set=EMO.slice(0,pairs);
+    cards=[...set,...set].sort(()=>Math.random()-.5);
+    opened=[]; matched=Array(total).fill(false); lock=false; turn="p";
+    scores={p:0,a:0}; mem.clear();
+    $("#mm-p1").textContent=0; $("#mm-p2").textContent=0;
+    $("#mm-turn").textContent="Turno: 🧑 Tú";
+    render();
+  }
+  function render(){
+    const el=$("#mm-board"); el.innerHTML="";
+    const g=document.createElement("div"); g.className="memory";
+    g.style.gridTemplateColumns=`repeat(${n},1fr)`;
+    cards.forEach((v,i)=>{
+      const c=document.createElement("div");
+      c.className="card"+(opened.includes(i)?" flipped":"")+(matched[i]?" matched":"");
+      c.innerHTML=`<div class="card-inner"><div class="face front">?</div><div class="face back">${v}</div></div>`;
+      c.onclick=()=>flip(i);
+      g.appendChild(c);
+    });
+    el.appendChild(g);
+  }
+  function flip(i){
+    if(lock||turn!=="p"||matched[i]||opened.includes(i)) return;
+    opened.push(i); mem.set(i,cards[i]); render();
+    if(opened.length===2) check();
+  }
+  function check(){
+    lock=true;
+    const [a,b]=opened;
+    if(cards[a]===cards[b]){
+      matched[a]=matched[b]=true;
+      scores[turn==="p"?"p":"a"]++;
+      $(turn==="p"?"#mm-p1":"#mm-p2").textContent = scores[turn==="p"?"p":"a"];
+      opened=[]; lock=false; render();
+      if(matched.every(x=>x)) end();
+      else if(turn==="a") setTimeout(aiTurn,500);
+    } else {
+      setTimeout(()=>{
+        opened=[]; turn = turn==="p"?"a":"p";
+        $("#mm-turn").textContent = turn==="p"?"Turno: 🧑 Tú":"Turno: 🤖 IA";
+        lock=false; render();
+        if(turn==="a") setTimeout(aiTurn,600);
+      },800);
+    }
+  }
+  function aiTurn(){
+    if(turn!=="a") return;
+    // Buscar pareja conocida
+    const seen=[...mem.entries()].filter(([i])=>!matched[i]);
+    let a=-1,b=-1;
+    const byVal=new Map();
+    for(const [i,v] of seen){ if(byVal.has(v)){ a=byVal.get(v); b=i; break; } byVal.set(v,i); }
+    if(a===-1){
+      // primera carta al azar entre no abiertas
+      const remain=cards.map((_,i)=>i).filter(i=>!matched[i]&&!mem.has(i));
+      a = remain.length? remain[Math.floor(Math.random()*remain.length)]
+                        : cards.map((_,i)=>i).filter(i=>!matched[i])[0];
+    }
+    opened=[a]; mem.set(a,cards[a]); render();
+    setTimeout(()=>{
+      if(b===-1){
+        // buscar pareja conocida del valor de a
+        const v=cards[a];
+        const partner=[...mem.entries()].find(([i,vv])=>i!==a&&vv===v&&!matched[i]);
+        if(partner) b=partner[0];
+        else {
+          const remain=cards.map((_,i)=>i).filter(i=>i!==a&&!matched[i]&&!mem.has(i));
+          b = remain.length? remain[Math.floor(Math.random()*remain.length)]
+                           : cards.map((_,i)=>i).filter(i=>i!==a&&!matched[i])[0];
+        }
+      }
+      opened=[a,b]; mem.set(b,cards[b]); render(); check();
+    },700);
+  }
+  function end(){
+    let title, emoji;
+    if(scores.p>scores.a){ title=pick(VICTORY_MSGS); emoji="🏆"; }
+    else if(scores.p<scores.a){ title=pick(DEFEAT_MSGS); emoji="🤖"; }
+    else { title=pick(TIE_MSGS); emoji="🤝"; }
+    showToast(emoji,title,`Tú ${scores.p} — IA ${scores.a}`,()=>restartGame('memory'));
+  }
+  $("#mm-size").onchange=build;
+  build();
+};
+
+/* =========================================================
+   6) GATO (Tic Tac Toe + Minimax)
+   ========================================================= */
+GAME_INIT.tic = function(){
+  $("#instr-tic").innerHTML="Coloca tu símbolo ❌ en una casilla vacía. Forma <strong>3 en línea</strong> (horizontal, vertical o diagonal) para ganar.";
+  $("#tips-tic").innerHTML="• El centro es la casilla más poderosa.<br>• Crea dos amenazas a la vez (doble ataque).<br>• Bloquea siempre que el rival tenga 2 en línea.";
+
+  const stats = JSON.parse(localStorage.getItem("tic-stats")||'{"w":0,"d":0,"l":0}');
+  const stage=$("#stage-tic");
+  stage.innerHTML=`<div class="stat-row">
+    <div class="stat">🏆 Victorias: <span id="t-w">${stats.w}</span></div>
+    <div class="stat">🤝 Empates: <span id="t-d">${stats.d}</span></div>
+    <div class="stat">😅 Derrotas: <span id="t-l">${stats.l}</span></div>
+  </div>
+  <div class="board tic" id="t-b"></div>`;
+
+  let board = Array(9).fill(""), turn="X", finished=false;
+  const WINS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function winner(b){
+    for(const w of WINS) if(b[w[0]]&&b[w[0]]===b[w[1]]&&b[w[1]]===b[w[2]]) return {p:b[w[0]],line:w};
+    if(b.every(x=>x)) return {p:"D"};
+    return null;
+  }
+  function render(line){
+    const el=$("#t-b"); el.innerHTML="";
+    board.forEach((v,i)=>{
+      const c=document.createElement("div");
+      c.className="cell"+(v==="O"?" o":"")+(line&&line.includes(i)?" win":"");
+      c.textContent=v;
+      c.onclick=()=>play(i);
+      el.appendChild(c);
+    });
+  }
+  function play(i){
+    if(finished||board[i]||turn!=="X") return;
+    board[i]="X"; turn="O"; render();
+    let w=winner(board); if(w){end(w);return;}
+    setTimeout(()=>{
+      const m=best(board,"O").i; board[m]="O"; turn="X"; render();
+      const w2=winner(board); if(w2) end(w2);
+    },300);
+  }
+  function best(b,player){
+    const w=winner(b);
+    if(w){
+      if(w.p==="O") return {s:1};
+      if(w.p==="X") return {s:-1};
+      return {s:0};
+    }
+    let bestMove={s:player==="O"?-Infinity:Infinity,i:-1};
+    for(let i=0;i<9;i++){
+      if(!b[i]){
+        b[i]=player;
+        const s=best(b,player==="O"?"X":"O").s;
+        b[i]="";
+        if(player==="O"?s>bestMove.s:s<bestMove.s) bestMove={s,i};
+      }
+    }
+    return bestMove;
+  }
+  function end(w){
+    finished=true; render(w.line);
+    if(w.p==="X"){stats.w++; showToast("🏆",pick(VICTORY_MSGS),"¡Le ganaste a la IA!",()=>restartGame('tic'))}
+    else if(w.p==="O"){stats.l++; showToast("🤖",pick(DEFEAT_MSGS),"La IA te ganó.",()=>restartGame('tic'))}
+    else {stats.d++; showToast("🤝",pick(TIE_MSGS),"",()=>restartGame('tic'))}
+    localStorage.setItem("tic-stats",JSON.stringify(stats));
+    $("#t-w").textContent=stats.w; $("#t-d").textContent=stats.d; $("#t-l").textContent=stats.l;
+  }
+  render();
+};
+
+/* =========================================================
+   7) SUDOKU
+   ========================================================= */
+GAME_INIT.sudoku = function(){
+  $("#instr-sudoku").innerHTML="Llena el tablero 9×9 con números del 1 al 9 sin repetir en ninguna fila, columna o caja 3×3. Selecciona una celda y luego un número.";
+  $("#tips-sudoku").innerHTML="• Empieza por las cajas con más números dados.<br>• Usa eliminación: descarta números imposibles.<br>• Anota mentalmente los candidatos de cada celda.<br>• Tienes 3 errores y 3 pistas máximo.";
+  const stage=$("#stage-sudoku");
+  stage.innerHTML=`<div class="stat-row">
+    <label class="stat">Dificultad:
+      <select id="sk-diff" style="border:none;background:transparent;font-weight:800">
+        <option value="35">⭐ Fácil</option>
+        <option value="45" selected>⭐⭐ Medio</option>
+        <option value="55">⭐⭐⭐ Difícil</option>
+      </select>
+    </label>
+    <div class="stat">❌ Errores: <span id="sk-err">0</span>/3</div>
+    <div class="stat">💡 Pistas: <span id="sk-hint">3</span></div>
+    <button class="btn small" id="sk-hbtn">💡 Pista</button>
+  </div>
+  <div class="sudoku" id="sk-b"></div>
+  <div class="numpad" id="sk-pad"></div>`;
+
+  let solution=[], puzzle=[], given=[], sel=-1, errors=0, hints=3, finished=false;
+
+  function solve(g){
+    for(let i=0;i<81;i++){
+      if(g[i]===0){
+        const r=Math.floor(i/9),c=i%9, br=Math.floor(r/3)*3, bc=Math.floor(c/3)*3;
+        const used=new Set();
+        for(let k=0;k<9;k++){used.add(g[r*9+k]);used.add(g[k*9+c]);used.add(g[(br+Math.floor(k/3))*9+(bc+k%3)]);}
+        for(let v=1;v<=9;v++){
+          if(!used.has(v)){ g[i]=v; if(solve(g)) return true; g[i]=0; }
+        }
+        return false;
+      }
+    }
+    return true;
+  }
+  function genFull(){
+    const g=Array(81).fill(0);
+    // semilla aleatoria primera fila
+    const nums=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);
+    for(let i=0;i<9;i++) g[i]=nums[i];
+    solve(g); return g;
+  }
+  function genPuzzle(emptyCount){
+    solution = genFull();
+    puzzle = solution.slice();
+    const idx=[...Array(81).keys()].sort(()=>Math.random()-.5);
+    let removed=0;
+    for(const i of idx){ if(removed>=emptyCount) break; puzzle[i]=0; removed++; }
+    given = puzzle.map(v=>v!==0);
+  }
+  function render(){
+    const el=$("#sk-b"); el.innerHTML="";
+    for(let i=0;i<81;i++){
+      const r=Math.floor(i/9),c=i%9;
+      const d=document.createElement("div");
+      d.className="cell";
+      if((c+1)%3===0 && c!==8) d.classList.add("br");
+      if((r+1)%3===0 && r!==8) d.classList.add("bb");
+      if(given[i]) d.classList.add("given");
+      if(sel===i) d.classList.add("sel");
+      else if(sel>=0 && puzzle[sel]&&puzzle[i]===puzzle[sel]) d.classList.add("same");
+      if(puzzle[i]){
+        d.textContent=puzzle[i];
+        if(!given[i]) d.classList.add(puzzle[i]===solution[i]?"ok":"err");
+      }
+      d.onclick=()=>{ if(!given[i]){sel=i;render();} };
+      el.appendChild(d);
+    }
+    const pad=$("#sk-pad"); pad.innerHTML="";
+    for(let v=1;v<=9;v++){
+      const b=document.createElement("button"); b.textContent=v;
+      b.onclick=()=>place(v); pad.appendChild(b);
+    }
+    const er=document.createElement("button"); er.textContent="✖"; er.onclick=()=>place(0);
+    pad.appendChild(er);
+  }
+  function place(v){
+    if(finished||sel<0||given[sel]) return;
+    const prev=puzzle[sel];
+    puzzle[sel]=v;
+    if(v && v!==solution[sel] && prev!==v){
+      errors++; $("#sk-err").textContent=errors;
+      if(errors>=3){ finished=true; showToast("😅",pick(DEFEAT_MSGS),"Tres errores. ¡Intenta de nuevo!",()=>restartGame('sudoku')); render(); return; }
+    }
+    render(); checkWin();
+  }
+  function checkWin(){
+    if(puzzle.every((v,i)=>v===solution[i])){
+      finished=true;
+      showToast("🏆",pick(VICTORY_MSGS),"¡Sudoku resuelto!",()=>restartGame('sudoku'));
+    }
+  }
+  function start(){
+    finished=false; errors=0; hints=3; sel=-1;
+    $("#sk-err").textContent=0; $("#sk-hint").textContent=3;
+    genPuzzle(parseInt($("#sk-diff").value));
+    render();
+  }
+  $("#sk-diff").onchange=start;
+  $("#sk-hbtn").onclick=()=>{
+    if(finished||hints<=0) return;
+    const empties=[...Array(81).keys()].filter(i=>!given[i]&&puzzle[i]!==solution[i]);
+    if(!empties.length) return;
+    const i = empties[Math.floor(Math.random()*empties.length)];
+    puzzle[i]=solution[i]; given[i]=true;
+    hints--; $("#sk-hint").textContent=hints; render(); checkWin();
+  };
+  start();
+};
+
+/* =========================================================
+   8) BUSCAMINAS
+   ========================================================= */
+GAME_INIT.mines = function(){
+  $("#instr-mines").innerHTML="Revela todas las celdas que <strong>no contienen mina</strong>. Click izquierdo para revelar, click derecho (o mantener pulsado en móvil) para poner una bandera 🚩. Los números indican cuántas minas hay alrededor.";
+  $("#tips-mines").innerHTML="• Si el número de minas marcadas alrededor de un número coincide con él, las demás celdas son seguras.<br>• Si una celda con 1 tiene solo una vecina sin abrir, esa es la mina.<br>• Marca con bandera todo lo que sepas seguro.";
+  const stage=$("#stage-mines");
+  stage.innerHTML=`<div class="stat-row">
+    <label class="stat">Nivel:
+      <select id="bm-lvl" style="border:none;background:transparent;font-weight:800">
+        <option value="9">⭐ 9×9 (10 minas)</option>
+        <option value="16">⭐⭐ 16×16 (40 minas)</option>
+      </select>
+    </label>
+    <div class="stat">🚩 <span id="bm-flags">0</span>/<span id="bm-mines">10</span></div>
+    <div class="stat">⏱ <span id="bm-t">0s</span></div>
+  </div>
+  <div id="bm-wrap" style="overflow:auto;max-width:100%"></div>`;
+
+  let n=9, M=10, board=[], state=[], started=false, finished=false, t0=0, tId=null, opened=0;
+
+  function newGame(firstClick=null){
+    n=parseInt($("#bm-lvl").value); M=n===9?10:40;
+    $("#bm-mines").textContent=M; $("#bm-flags").textContent=0;
+    board=Array.from({length:n},()=>Array(n).fill(0));
+    state=Array.from({length:n},()=>Array(n).fill("h")); // h hidden, o open, f flag
+    opened=0; finished=false; started=false;
+    clearInterval(tId); $("#bm-t").textContent="0s";
+    placeMines(firstClick);
+    render();
+  }
+  function placeMines(skip){
+    let placed=0;
+    while(placed<M){
+      const r=Math.floor(Math.random()*n),c=Math.floor(Math.random()*n);
+      if(board[r][c]==="X") continue;
+      if(skip && Math.abs(skip[0]-r)<=1 && Math.abs(skip[1]-c)<=1) continue;
+      board[r][c]="X"; placed++;
+    }
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+      if(board[r][c]==="X") continue;
+      let cnt=0;
+      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+        const nr=r+dr,nc=c+dc;
+        if(nr>=0&&nr<n&&nc>=0&&nc<n&&board[nr][nc]==="X") cnt++;
+      }
+      board[r][c]=cnt;
+    }
+  }
+  function startTimer(){t0=Date.now();tId=setInterval(()=>{if(finished)return;$("#bm-t").textContent=Math.floor((Date.now()-t0)/1000)+"s";},250);}
+  function reveal(r,c){
+    if(state[r][c]!=="h") return;
+    state[r][c]="o"; opened++;
+    if(board[r][c]===0){
+      for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+        const nr=r+dr,nc=c+dc;
+        if(nr>=0&&nr<n&&nc>=0&&nc<n) reveal(nr,nc);
+      }
+    }
+  }
+  function click(r,c){
+    if(finished||state[r][c]==="f") return;
+    if(!started){ started=true; if(board[r][c]==="X"||board[r][c]>0) newGame([r,c]); startTimer(); }
+    if(board[r][c]==="X"){
+      state[r][c]="o"; finished=true;
+      // mostrar todas las minas
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++) if(board[i][j]==="X") state[i][j]="o";
+      render();
+      showToast("💥",pick(DEFEAT_MSGS),"¡Boom! Caíste en una mina.",()=>restartGame('mines'));
+      return;
+    }
+    reveal(r,c); render(); checkWin();
+  }
+  function flag(r,c,e){
+    e.preventDefault();
+    if(finished||state[r][c]==="o") return;
+    state[r][c] = state[r][c]==="f"?"h":"f";
+    let f=0; for(let i=0;i<n;i++)for(let j=0;j<n;j++) if(state[i][j]==="f") f++;
+    $("#bm-flags").textContent=f; render();
+  }
+  function checkWin(){
+    if(opened===n*n-M){
+      finished=true;
+      showToast("🏆",pick(VICTORY_MSGS),"¡Despejaste el campo!",()=>restartGame('mines'));
+    }
+  }
+  function render(){
+    const wrap=$("#bm-wrap"); wrap.innerHTML="";
+    const g=document.createElement("div"); g.className="mines";
+    g.style.gridTemplateColumns=`repeat(${n},28px)`;
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+      const cell=document.createElement("div");
+      cell.className="cell";
+      const s=state[r][c];
+      if(s==="o"){
+        cell.classList.add("open");
+        if(board[r][c]==="X"){cell.classList.add("mine"); cell.textContent="💣";}
+        else if(board[r][c]>0){cell.classList.add("n"+board[r][c]); cell.textContent=board[r][c];}
+      } else if(s==="f"){ cell.classList.add("flag"); cell.textContent="🚩"; }
+      cell.onclick=()=>click(r,c);
+      cell.oncontextmenu=(e)=>flag(r,c,e);
+      // long-press móvil
+      let pt;
+      cell.ontouchstart=(e)=>{pt=setTimeout(()=>flag(r,c,e),500)};
+      cell.ontouchend=()=>clearTimeout(pt);
+      g.appendChild(cell);
+    }
+    wrap.appendChild(g);
+  }
+  $("#bm-lvl").onchange=()=>newGame();
+  newGame();
+};
+
+/* =========================================================
+   9) DOMINÓ
+   ========================================================= */
+GAME_INIT.domino = function(){
+  $("#instr-domino").innerHTML="Cada jugador recibe 7 fichas. Por turnos, coloca una ficha que coincida con uno de los <strong>extremos</strong> del tablero. Si no puedes, robas del pozo. Gana quien <strong>vacíe su mano primero</strong>.";
+  $("#tips-domino").innerHTML="• Deshazte primero de las mulas (fichas dobles).<br>• Lleva cuenta mental de qué números han salido.<br>• Si tienes muchas fichas de un número, juega esos números.";
+  const stage=$("#stage-domino");
+  stage.innerHTML=`<div class="stat-row">
+    <div class="stat">Tu mano: <span id="dm-yh">0</span></div>
+    <div class="stat">IA: <span id="dm-ah">0</span></div>
+    <div class="stat">Pozo: <span id="dm-pool">0</span></div>
+    <div class="stat" id="dm-turn">Turno: 🧑 Tú</div>
+  </div>
+  <div style="width:100%;text-align:center;font-weight:800;color:var(--ink-soft)">🤖 Mano de la IA</div>
+  <div class="domino-hand" id="dm-ai"></div>
+  <div class="domino-board" id="dm-board"></div>
+  <div style="width:100%;text-align:center;font-weight:800;color:var(--ink-soft)">🧑 Tu mano</div>
+  <div class="domino-hand" id="dm-you"></div>
+  <div style="display:flex;gap:8px"><button class="btn small ghost" id="dm-pass">🃏 Robar / Pasar</button></div>`;
+
+  let pool=[], you=[], ai=[], board=[], lEnd=-1, rEnd=-1, sel=-1, turn="y", finished=false;
+  function newDeck(){const d=[]; for(let i=0;i<=6;i++)for(let j=i;j<=6;j++) d.push([i,j]); return d.sort(()=>Math.random()-.5);}
+  function start(){
+    pool=newDeck(); you=pool.splice(0,7); ai=pool.splice(0,7);
+    board=[]; lEnd=-1; rEnd=-1; sel=-1; finished=false;
+    // Quien tenga el doble más alto empieza
+    let max=-1, who="y", idx=-1;
+    you.forEach((t,i)=>{if(t[0]===t[1]&&t[0]>max){max=t[0];who="y";idx=i;}});
+    ai.forEach((t,i)=>{if(t[0]===t[1]&&t[0]>max){max=t[0];who="a";idx=i;}});
+    if(max>=0){
+      const arr = who==="y"?you:ai; const t=arr.splice(idx,1)[0];
+      board=[t]; lEnd=t[0]; rEnd=t[1];
+      turn = who==="y"?"a":"y";
+    } else {
+      turn="y";
+    }
+    render();
+    if(turn==="a") setTimeout(aiPlay,600);
+  }
+  function canPlay(hand){return hand.some(t=>t[0]===lEnd||t[1]===lEnd||t[0]===rEnd||t[1]===rEnd) || board.length===0}
+  function play(handArr,i,side){
+    let t=handArr.splice(i,1)[0];
+    if(board.length===0){ board.push(t); lEnd=t[0]; rEnd=t[1]; return; }
+    if(side==="l"){
+      if(t[1]===lEnd){ board.unshift(t); lEnd=t[0]; }
+      else { board.unshift([t[1],t[0]]); lEnd=t[1]; }
+    } else {
+      if(t[0]===rEnd){ board.push(t); rEnd=t[1]; }
+      else { board.push([t[1],t[0]]); rEnd=t[0]; }
+    }
+  }
+  function render(){
+    $("#dm-yh").textContent=you.length; $("#dm-ah").textContent=ai.length; $("#dm-pool").textContent=pool.length;
+    $("#dm-turn").textContent = turn==="y"?"Turno: 🧑 Tú":"Turno: 🤖 IA";
+    // tablero
+    const bb=$("#dm-board"); bb.innerHTML="";
+    if(board.length===0) bb.innerHTML='<span style="color:#fff;font-weight:800;align-self:center">Coloca la primera ficha</span>';
+    board.forEach(t=>{
+      const d=document.createElement("div"); d.className="domino placed";
+      d.innerHTML=`<div class="half">${t[0]}</div><div class="half">${t[1]}</div>`;
+      bb.appendChild(d);
+    });
+    // tu mano
+    const yh=$("#dm-you"); yh.innerHTML="";
+    you.forEach((t,i)=>{
+      const d=document.createElement("div"); d.className="domino"+(sel===i?" sel":"");
+      d.innerHTML=`<div class="half">${t[0]}</div><div class="half">${t[1]}</div>`;
+      d.onclick=()=>selectMine(i);
+      yh.appendChild(d);
+    });
+    // mano IA (oculta)
+    const ah=$("#dm-ai"); ah.innerHTML="";
+    ai.forEach(()=>{const d=document.createElement("div"); d.className="domino ai"; d.innerHTML='<div class="half">?</div><div class="half">?</div>'; ah.appendChild(d);});
+  }
+  function selectMine(i){
+    if(turn!=="y"||finished) return;
+    if(sel===i){ sel=-1; render(); return; }
+    sel=i;
+    if(board.length===0){ play(you,sel,"r"); sel=-1; afterMove("y"); return; }
+    const t=you[i];
+    const sides=[];
+    if(t[0]===lEnd||t[1]===lEnd) sides.push("l");
+    if(t[0]===rEnd||t[1]===rEnd) sides.push("r");
+    if(sides.length===0){ render(); return; }
+    if(sides.length===1){ play(you,i,sides[0]); sel=-1; afterMove("y"); return; }
+    // ambos lados — pregunta rápida
+    const side = confirm("¿Colocar al inicio del tablero? Aceptar = inicio, Cancelar = final")?"l":"r";
+    play(you,i,side); sel=-1; afterMove("y");
+  }
+  $("#dm-pass").onclick=()=>{
+    if(turn!=="y"||finished) return;
+    if(canPlay(you)){ alert("Tienes una ficha jugable, debes jugarla."); return; }
+    if(pool.length){ you.push(pool.shift()); render(); }
+    else { turn="a"; render(); setTimeout(aiPlay,500); }
+  };
+  function afterMove(who){
+    render();
+    if((who==="y"&&you.length===0)||(who==="a"&&ai.length===0)){
+      finished=true;
+      if(who==="y") showToast("🏆",pick(VICTORY_MSGS),"¡Vaciaste tu mano primero!",()=>restartGame('domino'));
+      else showToast("🤖",pick(DEFEAT_MSGS),"La IA vació primero.",()=>restartGame('domino'));
+      return;
+    }
+    turn = who==="y"?"a":"y";
+    render();
+    if(turn==="a") setTimeout(aiPlay,700);
+    else if(!canPlay(you) && pool.length===0 && !canPlay(ai)) endByBlock();
+  }
+  function aiPlay(){
+    if(finished) return;
+    while(!canPlay(ai) && pool.length){ ai.push(pool.shift()); }
+    if(!canPlay(ai)){
+      if(!canPlay(you)){ endByBlock(); return; }
+      turn="y"; render(); return;
+    }
+    // jugar primera ficha que coincida
+    let played=false;
+    for(let i=0;i<ai.length;i++){
+      const t=ai[i];
+      if(board.length===0){ play(ai,i,"r"); played=true; break; }
+      if(t[0]===lEnd||t[1]===lEnd){ play(ai,i,"l"); played=true; break; }
+      if(t[0]===rEnd||t[1]===rEnd){ play(ai,i,"r"); played=true; break; }
+    }
+    if(played) afterMove("a");
+  }
+  function endByBlock(){
+    finished=true;
+    const ys=you.reduce((s,t)=>s+t[0]+t[1],0);
+    const as=ai.reduce((s,t)=>s+t[0]+t[1],0);
+    if(ys<as) showToast("🏆",pick(VICTORY_MSGS),`Cerrado: tú ${ys} vs IA ${as}`,()=>restartGame('domino'));
+    else if(ys>as) showToast("🤖",pick(DEFEAT_MSGS),`Cerrado: tú ${ys} vs IA ${as}`,()=>restartGame('domino'));
+    else showToast("🤝",pick(TIE_MSGS),"Empate por puntos",()=>restartGame('domino'));
+  }
+  start();
+};
+
+/* =========================================================
+   10) TORRES DE HANÓI
+   ========================================================= */
+GAME_INIT.hanoi = function(){
+  $("#instr-hanoi").innerHTML="Mueve todos los discos de la torre A a la torre C. Reglas: solo mueves <strong>un disco a la vez</strong> y <strong>nunca puedes poner uno grande sobre uno pequeño</strong>.";
+  $("#tips-hanoi").innerHTML="• Piensa en recursividad: para mover N discos, primero mueve N-1 al pivote.<br>• Mínimo de movimientos: 2^N - 1.<br>• Empieza con 3 discos para entender el patrón.";
+  const stage=$("#stage-hanoi");
+  stage.innerHTML=`<div class="stat-row">
+    <label class="stat">Discos:
+      <select id="hn-n" style="border:none;background:transparent;font-weight:800">
+        <option value="3">⭐ 3</option>
+        <option value="5" selected>⭐⭐ 5</option>
+        <option value="7">⭐⭐⭐ 7</option>
+      </select>
+    </label>
+    <div class="stat">Movs: <span id="hn-m">0</span></div>
+    <div class="stat">Mínimo: <span id="hn-min">31</span></div>
+  </div>
+  <div class="hanoi" id="hn-b"></div>`;
+  let N=5, rods=[[],[],[]], movs=0, sel=-1, finished=false;
+  const COLORS=["#e8623d","#f5a524","#fbcb4b","#2fa779","#1aa6b7","#5b5bd6","#d6336c"];
+  function start(){
+    N=parseInt($("#hn-n").value); rods=[[],[],[]]; movs=0; sel=-1; finished=false;
+    for(let i=N;i>=1;i--) rods[0].push(i);
+    $("#hn-m").textContent=0; $("#hn-min").textContent = (2**N-1);
+    render();
+  }
+  function render(){
+    const el=$("#hn-b"); el.innerHTML="";
+    rods.forEach((r,i)=>{
+      const rod=document.createElement("div");
+      rod.className="rod"+(sel===i?" sel":"");
+      rod.onclick=()=>click(i);
+      r.forEach(d=>{
+        const disc=document.createElement("div");
+        disc.className="disc";
+        disc.style.width=(20+d*(70/N))+"%";
+        disc.style.background=COLORS[(d-1)%COLORS.length];
+        disc.textContent=d;
+        rod.appendChild(disc);
+      });
+      el.appendChild(rod);
+    });
+  }
+  function click(i){
+    if(finished) return;
+    if(sel===-1){
+      if(rods[i].length){ sel=i; render(); }
+      return;
+    }
+    if(sel===i){ sel=-1; render(); return; }
+    const top=rods[sel][rods[sel].length-1];
+    const dest=rods[i][rods[i].length-1];
+    if(!dest||top<dest){
+      rods[i].push(rods[sel].pop());
+      movs++; $("#hn-m").textContent=movs;
+      sel=-1; render();
+      if(rods[2].length===N){
+        finished=true;
+        const min=2**N-1;
+        const msg = movs===min?"¡Solución óptima! 🌟":`Mínimo: ${min}, tu marca: ${movs}`;
+        showToast("🏆",pick(VICTORY_MSGS),msg,()=>restartGame('hanoi'));
+      }
+    } else {
+      sel=-1; render();
+    }
+  }
+  $("#hn-n").onchange=start;
+  start();
+};
+
+/* ---------- Init ---------- */
+renderDashboard();
+</script>
+</body>
+</html>
